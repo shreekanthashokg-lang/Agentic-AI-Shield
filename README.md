@@ -1,6 +1,15 @@
 # 🛡️ Agentic AI Shield
-
 ### Secure Enterprise Automation with LangGraph, RAG, MCP & Human-in-the-Loop
+
+### 🌐 Live Demo
+
+[🚀 Launch Agentic AI Shield](https://opspilot-hh04.onrender.com)
+
+[💻 GitHub Source Code](https://github.com/shreekanthashokg-lang/Agentic-AI-Shield)
+
+**Tech Stack:** Python · Agentic AI · LangGraph · Hybrid RAG · MCP · Qdrant · Human-in-the-Loop · Streamlit · Docker
+
+**Evaluation:** 114 automated tests passed | 15/15 predefined scenarios passed
 
 **Agentic AI Shield** is an enterprise-style **agentic AI customer-support and refund decision platform**. It reads support tickets, retrieves customer and order records through **Model Context Protocol (MCP)** tools, looks up policies using **hybrid Retrieval-Augmented Generation (RAG)**, evaluates refund eligibility, applies fraud and safety safeguards, and pauses for explicit **human-in-the-loop (HITL)** approval before any simulated financial database write.
 
