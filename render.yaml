@@ -1,0 +1,14 @@
+# Render Blueprint — Docker web service. Render sets PORT (default 10000); the Dockerfile CMD binds 0.0.0.0:$PORT.
+services:
+  - type: web
+    name: opspilot
+    runtime: docker
+    plan: free
+    healthCheckPath: /_stcore/health
+    envVars:
+      - key: OPSPILOT_MCP_MODE
+        value: stdio
+      - key: OPSPILOT_LLM_PROVIDER
+        value: none
+      - key: GEMINI_API_KEY
+        sync: false          # set in the Render dashboard if you enable Gemini; never commit it

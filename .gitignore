@@ -1,0 +1,14 @@
+.env
+*.db
+*.db-wal
+*.db-shm
+data/*
+!data/.gitkeep
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+.streamlit/secrets.toml
+OpsPilot_Complete_Project.zip

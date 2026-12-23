@@ -1,0 +1,29 @@
+services:
+  opspilot:
+    build: .
+    image: opspilot:latest
+    ports:
+      - "8501:8501"
+    environment:
+      PORT: "8501"
+      OPSPILOT_MCP_MODE: stdio
+      OPSPILOT_LLM_PROVIDER: ${OPSPILOT_LLM_PROVIDER:-none}
+      OPSPILOT_EMBEDDING_PROVIDER: ${OPSPILOT_EMBEDDING_PROVIDER:-hashing}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      QDRANT_URL: ${QDRANT_URL:-}
+    volumes:
+      - opspilot-data:/home/user/app/data
+    restart: unless-stopped
+
+  # Optional external Qdrant:  docker compose --profile qdrant up   (and set QDRANT_URL=http://qdrant:6333)
+  qdrant:
+    image: qdrant/qdrant:latest
+    profiles: ["qdrant"]
+    ports:
+      - "6333:6333"
+    volumes:
+      - qdrant-data:/qdrant/storage
+
+volumes:
+  opspilot-data:
+  qdrant-data:
